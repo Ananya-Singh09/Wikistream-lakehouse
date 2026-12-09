@@ -1,0 +1,34 @@
+wikistream:
+  target: local
+  outputs:
+    # Lake on your laptop (LAKE_ROOT empty or an absolute path)
+    local:
+      type: duckdb
+      path: wikistream.duckdb
+      extensions: [delta]
+      external_root: ../exports
+      settings:
+        TimeZone: UTC
+      threads: 4
+
+    # Lake on Azure Data Lake Storage Gen2 (LAKE_ROOT=abfss://...)
+    azure:
+      type: duckdb
+      path: wikistream.duckdb
+      extensions: [delta, azure]
+      external_root: ../exports
+      settings:
+        TimeZone: UTC
+      secrets:
+        - type: azure
+          connection_string: "{{ env_var('AZURE_STORAGE_CONNECTION_STRING', '') }}"
+      threads: 4
+
+    # CI / tests: Parquet fixtures from scripts/make_fixtures.py, no extensions to download
+    ci:
+      type: duckdb
+      path: wikistream_ci.duckdb
+      external_root: ../exports
+      settings:
+        TimeZone: UTC
+      threads: 4

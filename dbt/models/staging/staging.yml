@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_edits_5min
+    description: Activity per wiki per 5-minute window, from the streaming gold layer.
+    columns:
+      - name: window_start
+        data_tests: [not_null]
+      - name: wiki
+        data_tests: [not_null]
+      - name: events
+        data_tests: [not_null]
+
+  - name: stg_article_edits_hourly
+    description: Edits per Wikipedia article (namespace 0) per hour, from the streaming gold layer.
+    columns:
+      - name: hour_start
+        data_tests: [not_null]
+      - name: project_code
+        data_tests: [not_null]
+      - name: title_key
+        data_tests: [not_null]
+      - name: human_edits
+        data_tests: [not_null]
+
+  - name: stg_pageviews_daily
+    description: Daily pageviews per article, from the batch gold layer.
+    columns:
+      - name: view_date
+        data_tests: [not_null]
+      - name: lang
+        data_tests: [not_null]
+      - name: page_title
+        data_tests: [not_null]
+      - name: views
+        data_tests: [not_null]

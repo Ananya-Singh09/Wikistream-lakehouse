@@ -1,0 +1,23 @@
+name: wikistream
+version: "0.1.0"
+config-version: 2
+profile: wikistream
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  spike_min_human_edits: 5   # an article needs at least this many human edits in an hour to count as a spike
+  edit_war_max_editors: 3    # many edits by very few people = back-and-forth reverting
+  breaking_news_min_editors: 5
+  low_traffic_daily_views: 100
+
+models:
+  wikistream:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: external   # written as Parquet to ../exports for Power BI

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: mart_edit_spikes
+    description: >
+      Stream + batch join. Articles with a burst of human edits in the last 24 hours,
+      next to their usual readership (28-day average daily pageviews), with a signal label.
+    columns:
+      - name: hour_start
+        data_tests: [not_null]
+      - name: title
+        data_tests: [not_null]
+      - name: human_edits
+        data_tests: [not_null]
+      - name: signal
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [possible_edit_war, breaking_news_candidate, quiet_page_waking_up, busy_article]
+
+  - name: fct_wiki_activity_hourly
+    description: Hourly edit activity per wiki.
+    columns:
+      - name: hour_start
+        data_tests: [not_null]
+      - name: wiki
+        data_tests: [not_null]
+      - name: bot_share
+        description: Share of events made by bots, 0-1.
+
+  - name: mart_top_articles_daily
+    description: Top 100 most-read articles per language per day.
+    columns:
+      - name: daily_rank
+        data_tests: [not_null]
