@@ -1,0 +1,31 @@
+# secrets
+.env
+
+# data (rebuilt by the pipeline)
+lake/
+data/
+exports/*.parquet
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/*.duckdb
+dbt/*.duckdb.wal
+
+# spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,5 @@
+pyspark==3.5.5
+delta-spark==3.3.2
+requests>=2.31
+pyyaml>=6.0
+python-dotenv>=1.0

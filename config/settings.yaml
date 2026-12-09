@@ -1,0 +1,36 @@
+# WikiStream configuration. Secrets (Azure key) live in .env, never here.
+
+kafka:
+  bootstrap_servers: localhost:19092   # Redpanda external listener (see docker-compose.yml)
+  topic: wiki.recentchange
+
+producer:
+  url: https://stream.wikimedia.org/v2/stream/recentchange
+  # Wikimedia returns HTTP 403 without a descriptive User-Agent. Put your GitHub URL and email here.
+  user_agent: "wikistream-lakehouse/0.1 (https://github.com/YOUR-USERNAME/wikistream-lakehouse; YOUR-EMAIL)"
+  wikis: []                 # empty = every wiki; e.g. [enwiki, hiwiki] to narrow it down
+  checkpoint_every_s: 5     # flush Kafka + save Last-Event-ID this often
+  state_file: data/state/producer_last_event_id.txt
+
+streaming:
+  trigger_seconds: 30
+  max_offsets_per_trigger: 20000
+  fail_on_data_loss: true       # stop loudly if Kafka deleted offsets we never read
+  dedup_watermark: "1 hour"     # how long silver remembers event IDs for dedup
+  late_threshold_seconds: 3600  # events older than this on arrival go to the late_events table
+  gold_watermark: "10 minutes"  # how long gold windows wait for stragglers before closing
+  window: "5 minutes"
+
+pageviews:
+  base_url: https://dumps.wikimedia.org/other/pageviews
+  projects: [en, en.m]          # domain codes to keep: en = desktop, en.m = mobile
+  download_dir: data/raw/pageviews
+  min_rows_per_day: 1000000     # quality gate for the projects above
+  max_reject_share: 0.01
+
+maintenance:
+  vacuum_retain_hours: 168
+  zorder:
+    silver_pageviews_hourly: [lang, page_title]
+    gold_pageviews_daily: [lang, page_title]
+    gold_article_edits_hourly: [project_code, title_key]

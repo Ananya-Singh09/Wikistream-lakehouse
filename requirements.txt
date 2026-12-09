@@ -1,0 +1,10 @@
+pyspark==3.5.5
+delta-spark==3.3.2
+confluent-kafka>=2.5
+requests>=2.31
+pyyaml>=6.0
+python-dotenv>=1.0
+duckdb>=1.1
+dbt-duckdb>=1.10,<2
+pytest>=8.0
+ruff>=0.6
