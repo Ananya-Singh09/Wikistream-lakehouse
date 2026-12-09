@@ -6,8 +6,8 @@ kafka:
 
 producer:
   url: https://stream.wikimedia.org/v2/stream/recentchange
-  # Wikimedia returns HTTP 403 without a descriptive User-Agent. Put your GitHub URL and email here.
-  user_agent: "wikistream-lakehouse/0.1 (https://github.com/YOUR-USERNAME/wikistream-lakehouse; YOUR-EMAIL)"
+  # Wikimedia returns HTTP 403 without a descriptive User-Agent (tool name + a way to contact you).
+  user_agent: "wikistream-lakehouse/0.1 (https://github.com/Ananya-Singh09/wikistream-lakehouse)"
   wikis: []                 # empty = every wiki; e.g. [enwiki, hiwiki] to narrow it down
   checkpoint_every_s: 5     # flush Kafka + save Last-Event-ID this often
   state_file: data/state/producer_last_event_id.txt

@@ -93,7 +93,7 @@ Prerequisites: Docker Desktop (with WSL2 integration on Windows), Python 3.11, J
 (`sudo apt install openjdk-17-jdk`), Git, and the Azure CLI (week 2).
 
 ```bash
-git clone https://github.com/<you>/wikistream-lakehouse.git
+git clone https://github.com/Ananya-Singh09/wikistream-lakehouse.git
 cd wikistream-lakehouse
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
@@ -101,8 +101,8 @@ cp .env.example .env              # set AIRFLOW_UID to the output of `id -u`
 pytest -q                         # all tests should pass
 ```
 
-Edit `config/settings.yaml` → `producer.user_agent`: put your GitHub URL and email
-(Wikimedia rejects requests without one).
+`config/settings.yaml` → `producer.user_agent` identifies this project to Wikimedia
+(it rejects requests without a descriptive User-Agent). Keep it if you fork the repo under another name.
 
 ### Week 1 — stream to a local lake
 
