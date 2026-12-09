@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-java@v4   # Spark needs a JVM
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install
+        run: pip install -r requirements.txt && pip install -e .
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit + Spark tests (transforms, streaming semantics, pageview parsing)
+        run: pytest -q
+
+      - name: Build fixture lake through the real transforms
+        run: python scripts/make_fixtures.py --out /tmp/fixture_lake
+
+      - name: dbt build (models + data tests) on the fixture lake
+        working-directory: dbt
+        env:
+          LAKE_ROOT: /tmp/fixture_lake
+          LAKE_FORMAT: parquet
+        run: dbt build --profiles-dir . --target ci
